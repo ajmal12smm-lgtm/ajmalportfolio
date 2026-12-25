@@ -1,0 +1,7 @@
+---
+---
+{% include base.html %}<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ base }}/</loc></url>
+{% for k in site.kinds %}{% include files.html id=k.id %}{% if found > 0 %}<url><loc>{{ base }}/{{ k.id }}/</loc></url>
+{% endif %}{% endfor %}</urlset>

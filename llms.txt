@@ -1,0 +1,11 @@
+---
+---
+{% include base.html %}# {{ site.name }}
+
+> {{ site.description }}
+
+## Pages
+
+- [Home]({{ base }}/): Intro video, about and contact
+{% for k in site.kinds %}- [{{ k.title }}]({{ base }}/{{ k.id }}/): {{ k.title }} work by {{ site.name }}
+{% endfor %}

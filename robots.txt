@@ -1,0 +1,6 @@
+---
+---
+{% include base.html %}User-agent: *
+Allow: /
+
+Sitemap: {{ base }}/sitemap.xml

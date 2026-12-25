@@ -1,0 +1,11 @@
+---
+layout: default
+permalink: /404.html
+title: "Page not found | Ajmal"
+description: "This page doesn't exist. Go back to Ajmal's portfolio."
+share: share-home.png
+hidden: true
+---
+{% include base.html %}{% assign r = base | append: "/" %}
+<header><div class="wrap"><a href="{{ r }}">{{ site.name }}</a><nav aria-label="Main"><a href="{{ r }}#work">Work</a><a href="{{ r }}#about">About</a></nav></div></header>
+<main class="wrap lost"><h1>This page doesn’t exist.</h1><p>The link may be old or mistyped. Try one of these instead.</p><ul><li><a href="{{ r }}">Home</a></li>{% for k in site.kinds %}<li><a href="{{ r }}{{ k.id }}/">{{ k.title }}</a></li>{% endfor %}</ul></main>

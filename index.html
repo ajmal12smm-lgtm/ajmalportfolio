@@ -1,0 +1,30 @@
+---
+layout: default
+title: "Ajmal | Video editing, motion design and 3D"
+description: "Portfolio of Ajmal: video editing, motion design and 3D work, with a page for each."
+share: share-home.png
+root: "./"
+---
+{% include has.html %}
+{% if intro %}<div id="intro">
+<video src="videos/intro.mp4" autoplay muted loop playsinline aria-label="Intro video"></video>
+<a href="#work" aria-label="Go to work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+<button id="sound" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/><path class="yes" d="M15.500 9.500q2 2.500 0 5M18.500 7q4 5 0 10"/></svg></button>
+</div>{% endif %}
+{% include header.html home="" %}
+<main>
+<section id="work"><div class="wrap"><h2>Work</h2><div class="kinds">
+{% for k in site.kinds %}{% include files.html id=k.id %}<a href="{{ k.id }}/">{% if first %}<div>{% capture label %}Preview of {{ k.title }} work{% endcapture %}{% include media.html file=first label=label %}</div>{% endif %}<h3>{{ k.title }}<span aria-hidden="true">→</span></h3></a>
+{% endfor %}</div></div></section>
+
+<section id="about"><div class="wrap"><div class="two"><h2>About</h2><h1>{{ site.about }}</h1></div></div></section>
+
+{% if cv %}<section id="cv" aria-label="CV"><div class="wrap"><a class="pill" href="cv.pdf" download="{{ site.name }}-CV.pdf">Download CV<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a></div></section>{% endif %}
+{% if links != "" %}
+<section id="contact"><div class="wrap"><h2>Contact</h2><ul>
+{% if site.email != "" %}<li><a href="mailto:{{ site.email }}"><b>Email</b><span>{{ site.email }}</span></a></li>{% endif %}
+{% if wa != "" %}<li><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener"><b>WhatsApp</b><span>{{ site.whatsapp }}</span></a></li>{% endif %}
+{% if site.instagram != "" %}<li><a href="{{ site.instagram }}" target="_blank" rel="me noopener"><b>Instagram</b><span>{{ site.instagram | split: "?" | first | split: "/" | last }}</span></a></li>{% endif %}
+{% if site.youtube != "" %}<li><a href="{{ site.youtube }}" target="_blank" rel="me noopener"><b>YouTube</b><span>{{ site.youtube | split: "?" | first | split: "/" | last }}</span></a></li>{% endif %}
+</ul></div></section>{% endif %}
+</main>

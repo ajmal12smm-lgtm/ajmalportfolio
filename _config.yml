@@ -1,0 +1,25 @@
+# All your details live here. Change the words, save, and the whole site updates.
+name: Ajmal
+tagline: Video editing, motion design and 3D
+description: Ajmal's portfolio of video editing, motion design and 3D work.
+about: I’m Ajmal. I edit video, design motion and make 3D work.
+
+# Contact: fill in between the quotes. Empty ones stay hidden.
+email: ""
+whatsapp: ""    # with the country code and no 0 in front, for example "+92 300 1234567"
+instagram: ""   # full link, for example https://www.instagram.com/yourname
+youtube: ""     # full link, for example https://www.youtube.com/@yourname
+
+# CV: put a file named cv.pdf next to this one and the CV section appears.
+
+# Your work pages. "id" is the folder inside "videos" and also the web address.
+kinds:
+  - id: editing
+    title: Video editing
+  - id: motion-design
+    title: Motion design
+  - id: 3d
+    title: 3D
+
+# Leave this part as it is
+exclude: [README.txt, "videos/*/put-files-here.txt", videos/editing/put-files-here.txt, videos/motion-design/put-files-here.txt, videos/3d/put-files-here.txt]
