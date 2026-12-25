@@ -1,0 +1,6 @@
+{%- assign ext = include.file.extname | downcase -%}
+{%- if ".mp4 .webm .m4v .mov" contains ext -%}
+<video src="{{ page.root }}{{ include.file.path | remove_first: "/" | uri_escape }}#t=0.1" muted loop playsinline preload="metadata" aria-label="{{ include.label }}"></video>
+{%- else -%}
+<img src="{{ page.root }}{{ include.file.path | remove_first: "/" | uri_escape }}" alt="{{ include.label }}" loading="lazy">
+{%- endif -%}

@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{% include header.html home="../" %}
+<main>
+<div class="band"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">{{ page.heading }}</li></ol></nav>
+<div class="top"><h1>{{ page.heading }}</h1><nav class="tabs" aria-label="Kinds of work">{% for k in site.kinds %}<a href="../{{ k.id }}/"{% if k.id == page.kind %} aria-current="page"{% endif %}>{{ k.title }}</a>{% endfor %}</nav></div>
+</div></div>
+<div class="wrap"><div id="grid">
+{% include files.html id=page.kind %}{% if found == 0 %}<p>New work coming soon.</p>{% endif %}
+{% for f in sorted %}{% assign ext = f.extname | downcase %}{% if f.path contains folder and ext != "" and ".mp4 .webm .m4v .mov .jpg .jpeg .png .webp .gif" contains ext %}{% include title.html file=f %}<a href="{{ page.root }}{{ f.path | remove_first: "/" | uri_escape }}" data-title="{{ t }}">{% include media.html file=f label=t %}<span>{{ t }}</span></a>
+{% endif %}{% endfor %}</div></div>
+</main>
+<dialog aria-label="Player"><div><p></p><button type="button">Close</button></div><div id="show"></div></dialog>

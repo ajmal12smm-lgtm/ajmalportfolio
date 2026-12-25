@@ -1,0 +1,1 @@
+{%- assign base = site.github.url | default: site.url -%}{%- unless base contains "localhost" -%}{%- assign base = base | replace: "http://", "https://" -%}{%- endunless -%}

@@ -1,0 +1,6 @@
+{%- comment -%} Turns 01-road-trip.mp4 into "Road trip" {%- endcomment -%}
+{%- assign words = include.file.basename | replace: "_", "-" | replace: " ", "-" | split: "-" -%}
+{%- assign rest = words[0] | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+{%- assign t = "" -%}
+{%- for w in words -%}{%- if forloop.first and rest == "" and words.size > 1 -%}{%- continue -%}{%- endif -%}{%- assign t = t | append: w | append: " " -%}{%- endfor -%}
+{%- assign t = t | strip -%}{%- assign head = t | slice: 0 | upcase -%}{%- assign tail = t | slice: 1, 300 -%}{%- assign t = head | append: tail | escape -%}

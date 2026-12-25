@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% include base.html -%}
+{%- assign root = page.root -%}{%- if page.hidden -%}{%- assign root = base | append: "/" -%}{%- endif -%}
+{%- capture address -%}{{ base }}{{ page.url | remove: "index.html" }}{%- endcapture %}
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+{% if page.hidden -%}
+<meta name="robots" content="noindex">
+{%- else -%}
+<link rel="canonical" href="{{ address }}">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ address }}">
+<meta property="og:image" content="{{ base }}/assets/{{ page.share }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ page.title }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4eadb">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}assets/apple-touch-icon.png">
+<link rel="preload" href="{{ root }}assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+{% unless page.hidden %}{% include schema.html %}{% endunless %}
+</head>
+<body id="top">
+{{ content }}
+<footer><div class="wrap"><span>{{ site.name }}</span><nav aria-label="Pages"><a href="{{ root }}">Home</a>{% for k in site.kinds %}<a href="{{ root }}{{ k.id }}/">{{ k.title }}</a>{% endfor %}</nav></div></footer>
+<script src="{{ root }}assets/main.js" defer></script>
+</body>
+</html>

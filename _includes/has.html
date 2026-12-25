@@ -1,0 +1,5 @@
+{%- comment -%} Checks which contact details and files exist {%- endcomment -%}
+{%- assign wa = site.whatsapp | append: "" | remove: "+" | remove: " " | remove: "-" | remove: "(" | remove: ")" -%}
+{%- assign links = site.email | append: wa | append: site.instagram | append: site.youtube -%}
+{%- assign intro = false -%}{%- assign cv = false -%}
+{%- for f in site.static_files -%}{%- if f.path == "/videos/intro.mp4" -%}{%- assign intro = true -%}{%- endif -%}{%- if f.path == "/cv.pdf" -%}{%- assign cv = true -%}{%- endif -%}{%- endfor -%}

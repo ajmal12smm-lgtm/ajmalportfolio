@@ -1,0 +1,4 @@
+{%- comment -%} Finds the work in videos/<id>. Sets "found" (how many) and "first" (the first file) {%- endcomment -%}
+{%- assign folder = "/videos/" | append: include.id | append: "/" -%}{%- assign found = 0 -%}{%- assign first = nil -%}
+{%- assign sorted = site.static_files | sort: "path" -%}
+{%- for f in sorted -%}{%- assign ext = f.extname | downcase -%}{%- if f.path contains folder and ext != "" and ".mp4 .webm .m4v .mov .jpg .jpeg .png .webp .gif" contains ext -%}{%- if found == 0 -%}{%- assign first = f -%}{%- endif -%}{%- assign found = found | plus: 1 -%}{%- endif -%}{%- endfor -%}
